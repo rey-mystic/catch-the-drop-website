@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catch The Drops</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              main: '#3B82F6',
+              accent: '#EBF400',
+              danger: '#FF4D4D',
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      /* Neo-Brutalist Custom Styles */
+      :root {
+        --color-main: #3B82F6; /* Electric Blue */
+        --color-accent: #EBF400; /* Electric Yellow */
+        --color-danger: #FF4D4D; /* Red */
+        --color-dark: #121212;
+      }
+      
+      body {
+        font-family: 'Space Grotesk', sans-serif;
+        background-color: #F3F4F6;
+        background-image: radial-gradient(#000 1px, transparent 1px);
+        background-size: 24px 24px;
+        color: var(--color-dark);
+        overflow-x: hidden;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      /* Dark Mode Global Overrides */
+      .dark body {
+        background-color: #050505;
+        background-image: radial-gradient(#444 1px, transparent 1px);
+        color: #ffffff;
+        --color-dark: #ffffff;
+      }
+
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      /* Brutalist Shadow Utility - REDUCED SIZE */
+      .brutal-shadow {
+        box-shadow: 3px 3px 0px 0px #000000;
+        transition: all 0.2s ease-in-out;
+      }
+      
+      .dark .brutal-shadow {
+        box-shadow: 3px 3px 0px 0px #ffffff;
+      }
+      
+      .brutal-shadow:hover {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0px 0px #000000;
+      }
+
+      .dark .brutal-shadow:hover {
+        box-shadow: 1px 1px 0px 0px #ffffff;
+      }
+
+      .brutal-shadow-sm {
+        box-shadow: 2px 2px 0px 0px #000000;
+      }
+
+      .dark .brutal-shadow-sm {
+        box-shadow: 2px 2px 0px 0px #ffffff;
+      }
+
+      .brutal-border {
+        border: 2px solid #000000;
+      }
+      
+      .dark .brutal-border {
+        border-color: #ffffff;
+      }
+
+      /* Animations */
+      @keyframes float {
+        0% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(2deg); }
+        100% { transform: translateY(0px) rotate(0deg); }
+      }
+
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+
+      .animate-float-delayed {
+        animation: float 4s ease-in-out infinite;
+        animation-delay: 2s;
+      }
+
+      @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .animate-spin-slow {
+        animation: spin-slow 20s linear infinite;
+      }
+
+      @keyframes spin-reverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+
+      .animate-spin-reverse {
+        animation: spin-reverse 25s linear infinite;
+      }
+
+      @keyframes wave {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+
+      .animate-wave {
+        animation: wave 10s linear infinite;
+      }
+      
+      .animate-wave-slow {
+        animation: wave 15s linear infinite;
+      }
+
+      @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+
+      .animate-marquee {
+        animation: marquee 45s linear infinite;
+      }
+
+      @keyframes glitch {
+        0% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 1px); }
+        20% { clip-path: inset(80% 0 10% 0); transform: translate(2px, -1px); }
+        40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+        60% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -2px); }
+        80% { clip-path: inset(70% 0 20% 0); transform: translate(-1px, 1px); }
+        100% { clip-path: inset(20% 0 80% 0); transform: translate(1px, -1px); }
+      }
+
+      .hover-glitch:hover {
+        animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 12px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fff;
+        border-left: 2px solid #000;
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: #111;
+        border-left: 2px solid #fff;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #000;
+        border: 2px solid #fff;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #fff;
+        border: 2px solid #000;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-main);
+      }
+
+      /* Mobile Scrollbar Hide */
+      @media (max-width: 768px) {
+        ::-webkit-scrollbar {
+          display: none;
+        }
+        * {
+          -ms-overflow-style: none;  /* IE and Edge */
+          scrollbar-width: none;  /* Firefox */
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
